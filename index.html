@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>دعوة زفاف محمد وغيداء</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Cairo', sans-serif;
+      background: linear-gradient(135deg,#f8f3ea,#efe4cf);
+      color:#6d4c1c;
+      overflow-x:hidden;
+    }
+
+    .screen{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      padding:20px;
+    }
+
+    /* ظرف */
+    .envelope{
+      width:320px;
+      height:220px;
+      position:relative;
+      cursor:pointer;
+      transition:0.5s;
+    }
+
+    .base{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:#d8b56a;
+      border-radius:8px;
+    }
+
+    .flap{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:#c59d4d;
+      clip-path:polygon(0 0, 50% 55%, 100% 0);
+      transform-origin:top;
+      transition:1s;
+    }
+
+    .open .flap{
+      transform:rotateX(180deg);
+    }
+
+    .content{
+      display:none;
+      text-align:center;
+      max-width:900px;
+      margin-top:40px;
+    }
+
+    .show{
+      display:block;
+    }
+
+    .ayah{
+      font-family:'Amiri';
+      font-size:30px;
+      color:#9a7225;
+      margin-bottom:40px;
+    }
+
+    .subtitle{
+      font-size:20px;
+      margin-bottom:20px;
+    }
+
+    /* اسم العروسين (أكبر وأفتح) */
+    .couple{
+      font-family:'Amiri';
+      font-size:64px;
+      color:#d6b46b;
+      margin-bottom:50px;
+    }
+
+    /* الأبوين يمين ويسار */
+    .parents{
+      display:flex;
+      justify-content:space-between;
+      gap:40px;
+      margin-bottom:40px;
+      flex-wrap:wrap;
+    }
+
+    .box{
+      flex:1;
+      min-width:280px;
+      background:rgba(255,255,255,0.35);
+      padding:25px;
+      border-radius:15px;
+      border:1px solid rgba(212,175,55,0.4);
+    }
+
+    .box h3{
+      font-size:20px;
+      margin-bottom:10px;
+      color:#8c6a2a;
+    }
+
+    .box p{
+      font-size:20px;
+      line-height:2;
+    }
+
+    .details{
+      font-size:22px;
+      margin-top:20px;
+      line-height:2;
+    }
+
+    .location a{
+      color:#9a7225;
+      font-weight:bold;
+      text-decoration:none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="screen">
+
+  <!-- الظرف -->
+  <div class="envelope" id="envelope">
+    <div class="base"></div>
+    <div class="flap"></div>
+  </div>
+
+  <div class="content" id="content">
+
+    <div class="ayah">
+      ﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾
+    </div>
+
+    <div class="subtitle">
+      بكل الحب ندعوكم لحضور حفل زفاف
+    </div>
+
+    <div class="couple">
+      محمد & غيداء
+    </div>
+
+    <div class="parents">
+
+      <!-- العريس -->
+      <div class="box">
+        <h3>عبد الرحمن محمد موسى</h3>
+        <p>محمد عبد الرحمن محمد موسى</p>
+      </div>
+
+      <!-- العروس -->
+      <div class="box">
+        <h3>علي صالح عيسى</h3>
+        <p>
+          كريمة المرحوم علي صالح عيسى<br>
+          غيداء علي صالح عيسى
+        </p>
+      </div>
+
+    </div>
+
+    <div class="details">
+      الجمعة 26 / 6<br>
+      من 8:30 مساءً حتى 11:00 مساءً<br><br>
+
+      قصر الريان — عمّان / الحرية<br><br>
+
+      <a href="https://maps.app.goo.gl/X5KvrzjCZ9FKsXfTA?g_st=ic" target="_blank">
+        الموقع على الخريطة
+      </a>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const content = document.getElementById('content');
+
+  envelope.addEventListener('click', () => {
+    envelope.classList.add('open');
+    setTimeout(() => {
+      content.classList.add('show');
+    }, 900);
+  });
+</script>
+
+</body>
+</html>
